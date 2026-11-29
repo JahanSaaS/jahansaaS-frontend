@@ -13,27 +13,21 @@ services:
         value: production
       - key: PORT
         value: 10000
-      - key: DATABASE_PROVIDER
-        value: postgresql
       - key: DATABASE_URL
-        fromDatabase:
-          name: jahansaas-db
-          property: connectionString
+        sync: false
+      - key: DIRECT_URL
+        sync: false
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: CSRF_SECRET
         generateValue: true
+      - key: FRONTEND_URL
+        value: https://jahansaas.vercel.app
       - key: CORS_ORIGINS
-        value: https://jahansaas.vercel.app,https://jahansaas.com
+        value: https://jahansaas.vercel.app
       - key: COOKIE_SAME_SITE
         value: none
       - key: SEED_DEMO_DATA
         value: "false"
-
-databases:
-  - name: jahansaas-db
-    plan: free
-    databaseName: jahansaas
-    user: jahansaas_user
