@@ -3,6 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: 42 35% 95%; /* Warm Ivory #F6F3EC */
+    --foreground: 216 60% 10%; /* Midnight Navy #0A1628 */
+    --card: 40 33% 98%;
+    --card-foreground: 216 60% 10%;
+    --primary: 186 60% 29%; /* Slate-Teal #1E6F78 */
+    --primary-foreground: 42 35% 95%;
+    --secondary: 40 24% 90%;
+    --secondary-foreground: 216 60% 10%;
+    --muted: 40 20% 89%;
+    --muted-foreground: 215 20% 38%;
+    --accent: 40 49% 57%; /* Brushed Gold #C8A45D */
+    --accent-foreground: 216 60% 10%;
+    --border: 216 20% 84%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 216 60% 10%; /* Midnight Navy #0A1628 */
+    --foreground: 42 35% 95%; /* Warm Ivory #F6F3EC */
+    --card: 216 52% 14%;
+    --card-foreground: 42 35% 95%;
+    --primary: 40 49% 57%; /* Brushed Gold #C8A45D */
+    --primary-foreground: 216 60% 10%;
+    --secondary: 216 42% 18%;
+    --secondary-foreground: 42 35% 95%;
+    --muted: 216 38% 18%;
+    --muted-foreground: 215 18% 70%;
+    --accent: 186 60% 29%; /* Slate-Teal #1E6F78 */
+    --accent-foreground: 42 35% 95%;
+    --border: 216 32% 22%;
+  }
+
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
@@ -14,11 +47,61 @@
 
 @layer utilities {
   .surface-card {
-    @apply bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm;
+    @apply bg-white/90 dark:bg-[#101F36]/90 backdrop-blur-xl border border-[#0A1628]/10 dark:border-[#F6F3EC]/10 shadow-editorial;
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-[#4F46E5] via-[#06B6D4] to-[#4F46E5] bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#C8A45D] via-[#1E6F78] to-[#C8A45D] bg-clip-text text-transparent;
+  }
+}
+
+/* ==========================================================================
+   DimensionalWorkflowHero — Responsive & Perspective Architecture
+   ========================================================================== */
+.dwh-root {
+  --dwh-navy: #0A1628;
+  --dwh-ivory: #F6F3EC;
+  --dwh-gold: #C8A45D;
+  --dwh-teal: #1E6F78;
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.dwh-perspective {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.dwh-stage-card {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.dwh-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(200, 164, 93, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 111, 120, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dwh-node-card {
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dwh-node-card:hover {
+  transform: translateY(-2px) translateZ(14px);
+  border-color: rgba(200, 164, 93, 0.65);
+  box-shadow: 0 12px 28px -12px rgba(200, 164, 93, 0.3);
+}
+
+@media (max-width: 1023px) {
+  .dwh-perspective {
+    perspective: none;
+  }
+  .dwh-stage-card {
+    transform: none !important;
   }
 }
 
@@ -28,5 +111,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .dwh-stage-card,
+  .dwh-node-card {
+    transform: none !important;
   }
 }

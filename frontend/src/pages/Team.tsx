@@ -1,112 +1,105 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
-import { TiltCard3D } from '../components/3d/TiltCard3D';
+import { Link } from 'react-router-dom';
+import { Award, MessageSquare } from 'lucide-react';
 
-const TEAM = [
+const TEAM_MEMBERS = [
   {
     name: 'Basit Ali Jahan',
-    role: 'CEO & Founder',
-    bio: 'Visionary leader with 5+ years of experience in enterprise software development.',
-    email: 'basitalijahan@gmail.com',
-    initials: 'BJ',
+    role: 'Founder & Chief Executive Officer',
+    bio: 'Leads platform architecture, enterprise security strategy, and multi-sector SaaS expansion.',
+    initials: 'BA',
   },
   {
     name: 'Yaseen Sardar',
-    role: 'Senior Web Developer',
-    bio: 'Full-stack expert specializing in React, TypeScript, Node.js, and cloud architecture.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'Co-Founder & Head of Engineering',
+    bio: 'Architects high-availability APIs, database clusters, and real-time operational telemetry.',
     initials: 'YS',
   },
   {
     name: 'Aoon Abbass',
-    role: 'Senior Flutter Developer',
-    bio: 'Mobile specialist with 4+ years building cross-platform Flutter & React Native apps.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'Lead Full-Stack Architect',
+    bio: 'Builds responsive user interfaces, data pipelines, and cross-platform cloud integrations.',
     initials: 'AA',
   },
   {
     name: 'Hassan Khan',
-    role: 'Marketing Head',
-    bio: 'Digital marketing strategist and brand builder accelerating SaaS adoption.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'Head of Product Design',
+    bio: 'Crafts executive user experiences and accessible design systems across desktop and mobile.',
     initials: 'HK',
   },
   {
     name: 'Muneeb Bashir',
-    role: 'Sales Head',
-    bio: 'B2B partnerships lead helping schools, clinics, and pharmacies modernize operations.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'Cloud & DevOps Lead',
+    bio: 'Manages CI/CD pipelines, container security, and automated disaster recovery.',
     initials: 'MB',
   },
   {
     name: 'Waqar Zai',
-    role: 'Network & Security Specialist',
-    bio: 'Infrastructure & network reliability specialist safeguarding tenant availability.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'Enterprise Solutions Director',
+    bio: 'Guides pharmacy, school, and business firm onboarding with tailored workflow deployments.',
     initials: 'WZ',
   },
   {
     name: 'Momina Waheed',
-    role: 'Content Strategist',
-    bio: 'Crafts clear product documentation, onboarding playbooks, and customer stories.',
-    email: 'jahansaas.official@gmail.com',
+    role: 'QA & Security Operations Lead',
+    bio: 'Oversees automated security testing, compliance audits, and release verification.',
     initials: 'MW',
   },
   {
     name: 'Jannat Jahan',
-    role: 'Customer Success Manager',
-    bio: 'Dedicated to client onboarding, training, and long-term platform success.',
-    email: 'janniejahan@gmail.com',
+    role: 'Customer Success & Operations',
+    bio: 'Ensures smooth tenant onboarding, billing transparency, and rapid support resolution.',
     initials: 'JJ',
   },
 ];
 
-const Team: React.FC = () => {
+export const Team: React.FC = () => {
   return (
-    <div className="pt-28 pb-24">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="inline-flex px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
+    <div className="pt-28 pb-20 min-h-screen bg-[#F6F3EC] text-[#0A1628] dark:bg-[#0A1628] dark:text-[#F6F3EC]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1E6F78] dark:text-[#C8A45D]">
             Leadership &amp; Engineering
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-            Meet the <span className="gradient-text">JahanSaaS Team</span>
+          </p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">
+            The Team Behind <span className="text-[#1E6F78] dark:text-[#C8A45D]">JahanSaaS</span>
           </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-400">
-            Builders, security engineers, and customer advocates delivering enterprise SaaS reliability.
+          <p className="mt-4 text-base sm:text-lg text-[#0A1628]/75 dark:text-[#F6F3EC]/75">
+            Engineers, designers, and industry specialists committed to building dependable software for essential organizations.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TEAM.map((member) => (
-            <TiltCard3D key={member.name}>
-              <div className="h-full surface-card rounded-3xl p-6 flex flex-col justify-between text-center">
-                <div>
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#4F46E5] to-[#06B6D4] text-white font-extrabold text-2xl flex items-center justify-center shadow-glow mb-4">
-                    {member.initials}
-                  </div>
-                  <h3 className="text-lg font-bold">{member.name}</h3>
-                  <p className="text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4] mt-1 mb-3">
-                    {member.role}
-                  </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {member.bio}
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex justify-center">
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#4F46E5] dark:hover:text-[#06B6D4] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    Contact
-                  </a>
-                </div>
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {TEAM_MEMBERS.map((member) => (
+            <div
+              key={member.name}
+              className="surface-card rounded-2xl p-6 text-center hover:border-[#C8A45D] transition-colors"
+            >
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-[#0A1628] text-[#C8A45D] dark:bg-[#C8A45D] dark:text-[#0A1628] flex items-center justify-center text-lg font-extrabold shadow-sm">
+                {member.initials}
               </div>
-            </TiltCard3D>
+              <h2 className="mt-4 text-lg font-bold">{member.name}</h2>
+              <p className="text-xs font-semibold text-[#1E6F78] dark:text-[#C8A45D] mt-0.5 flex items-center justify-center gap-1">
+                <Award className="w-3.5 h-3.5 shrink-0" />
+                <span>{member.role}</span>
+              </p>
+              <p className="mt-3 text-xs text-[#0A1628]/70 dark:text-[#F6F3EC]/70 leading-relaxed">
+                {member.bio}
+              </p>
+            </div>
           ))}
         </div>
-      </section>
+
+        <div className="mt-14 text-center">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0A1628] text-[#F6F3EC] dark:bg-[#C8A45D] dark:text-[#0A1628] font-semibold text-sm hover:opacity-90 transition-opacity"
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>Message Our Leadership Team</span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 };

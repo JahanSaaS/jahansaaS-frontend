@@ -1,715 +1,567 @@
-import React, { Suspense, lazy, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   CheckCircle2,
-  ChevronDown,
   Database,
+  Globe,
   GraduationCap,
-  HeartPulse,
   Lock,
+  MessageSquare,
   Pill,
   Send,
+  Server,
   ShieldCheck,
-  Sparkles,
-  Store,
-  Zap,
 } from 'lucide-react';
-import { TiltCard3D } from '../components/3d/TiltCard3D';
-import { apiRequest, type VerticalType } from '../lib/api';
+import {
+  DimensionalWorkflowHero,
+  type ScrollExperienceContent,
+} from '@/components/ui/dimensional-workflow-hero';
+import { apiRequest, type VerticalType } from '@/lib/api';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
-const Hero3DScene = lazy(() => import('../components/3d/Hero3DScene'));
-
-const DEMO_MODULES: Record<
-  Exclude<VerticalType, 'ENTERPRISE'>,
-  {
-    label: string;
-    badge: string;
-    headline: string;
-    kpis: { label: string; value: string; status: 'healthy' | 'alert' | 'info' }[];
-    rows: { code: string; title: string; metric: string; state: 'ACTIVE' | 'ALERT' }[];
-  }
-> = {
-  PHARMACY: {
-    label: 'Pharmacies',
-    badge: 'Expiry & POS Engine',
-    headline: 'Real-time batch expiry forecasting, controlled dispensing & barcode POS.',
-    kpis: [
-      { label: 'Active SKUs', value: '4,820', status: 'healthy' },
-      { label: 'Expiring <30d', value: '14 Batches', status: 'alert' },
-      { label: 'Daily POS Sync', value: '99.98%', status: 'info' },
-    ],
-    rows: [
-      { code: 'MED-1042', title: 'Amoxicillin 500mg Caps', metric: '1,450 units • OK', state: 'ACTIVE' },
-      { code: 'MED-2089', title: 'Insulin Glargine Pens', metric: '24 days to expiry', state: 'ALERT' },
-      { code: 'MED-3310', title: 'Atorvastatin 20mg Tabs', metric: '680 boxes • Auto-PO', state: 'ACTIVE' },
-    ],
+const JAHANSAAS_SCROLL_CONTENT: ScrollExperienceContent = {
+  badge: 'JahanSaaS Solutions • Executive Platform Showcase',
+  headline: {
+    prefix: 'Empowering Industries,',
+    highlight: 'Worldwide',
   },
-  SCHOOL: {
-    label: 'Schools',
-    badge: 'Campus & Fee ERP',
-    headline: 'Automated fee challans, biometric/app attendance & live parent portals.',
-    kpis: [
-      { label: 'Enrolled Students', value: '1,840', status: 'healthy' },
-      { label: 'Fee Collection', value: '94.2%', status: 'healthy' },
-      { label: 'Pending Challans', value: '38', status: 'alert' },
-    ],
-    rows: [
-      { code: 'CLS-10A', title: 'Grade 10 Morning Attendance', metric: '98.4% Present', state: 'ACTIVE' },
-      { code: 'FEE-904', title: 'November Tuition Cycle', metric: '38 reminders queued', state: 'ALERT' },
-      { code: 'LMS-212', title: 'Term Exam Gradebook Sync', metric: 'Published to Parents', state: 'ACTIVE' },
-    ],
+  subheadline:
+    'Purpose-built software architecture for Pharmacies, Schools, and Business Firms—engineered for operational clarity, data integrity, and dependable global uptime.',
+  logoSrc: '/logo.png.jpeg',
+  logoAlt: 'JahanSaaS Solutions — Empowering Industries, Worldwide',
+  primaryCta: {
+    label: 'Message Our Team',
+    href: '#contact-team',
   },
-  CLINIC: {
-    label: 'Clinics',
-    badge: 'EMR & Triage Flow',
-    headline: 'Paperless OPD scheduling, digital prescriptions & lab dispatch.',
-    kpis: [
-      { label: 'Today OPD', value: '126 Visits', status: 'healthy' },
-      { label: 'Avg Wait Time', value: '9 mins', status: 'info' },
-      { label: 'Lab Criticals', value: '2 Flagged', status: 'alert' },
-    ],
-    rows: [
-      { code: 'CLN-092', title: 'Outpatient Cardiology Queue', metric: '18 checked in', state: 'ACTIVE' },
-      { code: 'LAB-419', title: 'HbA1c Diagnostic Panel', metric: 'Urgent physician review', state: 'ALERT' },
-      { code: 'RX-771', title: 'Pharmacy Auto-Dispatch', metric: '100% synced', state: 'ACTIVE' },
-    ],
+  secondaryCta: {
+    label: 'Open Live Product',
+    href: SITE_CONFIG.productPortalUrl,
   },
-  RETAIL: {
-    label: 'Retail & ERP',
-    badge: 'Multi-Branch POS & HR',
-    headline: 'Unified stock transfers, automated payroll, tax ledger & live margins.',
-    kpis: [
-      { label: 'Branches Online', value: '12 Stores', status: 'healthy' },
-      { label: 'Monthly GMV', value: '$184.5K', status: 'info' },
-      { label: 'Low Stock Alerts', value: '5 SKUs', status: 'alert' },
-    ],
-    rows: [
-      { code: 'POS-882', title: 'Main Branch Register #1', metric: '$14,210 settled', state: 'ACTIVE' },
-      { code: 'INV-511', title: 'Warehouse B Replenishment', metric: '5 items below min', state: 'ALERT' },
-      { code: 'HRM-109', title: 'Bi-weekly Payroll Batch', metric: '84 staff verified', state: 'ACTIVE' },
-    ],
-  },
+  chapters: [
+    {
+      id: 'pharmacies',
+      kind: 'workflow',
+      side: 'left',
+      icon: 'pill',
+      eyebrow: 'Pharmacies',
+      title: 'Precision Pharmacy & Dispensing Operations',
+      description:
+        'Keep every shelf, batch, and counter synchronized. JahanSaaS gives pharmacy operators real-time stock visibility, controlled dispensing workflows, and automated reorder alerts before critical medicines run low.',
+      steps: [
+        {
+          id: 'ph-1',
+          title: 'Inventory Stock Visibility',
+          detail: 'Live batch tracking across single or multi-branch dispensaries with lot and expiry indexing.',
+          metric: 'Real-Time SKU Sync',
+        },
+        {
+          id: 'ph-2',
+          title: 'Dispensing & Prescription Workflows',
+          detail: 'Structured verification from prescription intake to barcode POS checkout and audit trail.',
+          metric: 'Zero-Gap Audit',
+        },
+        {
+          id: 'ph-3',
+          title: 'Automated Reorder Alerts',
+          detail: 'Proactive threshold and 30/60/90-day expiry warnings that trigger supplier purchase orders.',
+          metric: '30/60/90d Alerts',
+        },
+      ],
+      diagram: {
+        title: 'Pharmacy Inventory & Dispensing Pipeline',
+        subtitle: 'Continuous stock validation from supplier intake to counter dispensing.',
+        nodes: [
+          {
+            id: 'intake',
+            label: 'Batch Intake',
+            sublabel: 'Lot & Expiry Scan',
+            icon: 'pill',
+            x: 18,
+            y: 25,
+            accent: 'teal',
+          },
+          {
+            id: 'stock',
+            label: 'Stock Ledger',
+            sublabel: 'Multi-Branch Visibility',
+            icon: 'database',
+            x: 50,
+            y: 25,
+            accent: 'navy',
+          },
+          {
+            id: 'dispense',
+            label: 'Dispensing Desk',
+            sublabel: 'Rx Verification',
+            icon: 'check-circle',
+            x: 82,
+            y: 25,
+            accent: 'gold',
+          },
+          {
+            id: 'alerts',
+            label: 'Reorder Alerts',
+            sublabel: 'Low-Stock & Expiry',
+            icon: 'bell',
+            x: 50,
+            y: 76,
+            accent: 'gold',
+          },
+        ],
+        edges: [
+          { id: 'e1', from: 'intake', to: 'stock' },
+          { id: 'e2', from: 'stock', to: 'dispense' },
+          { id: 'e3', from: 'stock', to: 'alerts' },
+        ],
+      },
+    },
+    {
+      id: 'schools',
+      kind: 'workflow',
+      side: 'right',
+      icon: 'graduation-cap',
+      eyebrow: 'Schools',
+      title: 'Structured Academic & Campus Management',
+      description:
+        'Replace fragmented spreadsheets with one cohesive institutional ledger. Coordinate academic timetables, daily student attendance, and campus scheduling with clarity for administrators and faculty.',
+      steps: [
+        {
+          id: 'sc-1',
+          title: 'Academic Timetables',
+          detail: 'Conflict-free class, faculty, and room scheduling across terms and grade levels.',
+          metric: 'Zero-Conflict Grid',
+        },
+        {
+          id: 'sc-2',
+          title: 'Attendance & Student Records',
+          detail: 'Centralized enrollment profiles, daily roll-call logs, and academic history.',
+          metric: 'Unified Registry',
+        },
+        {
+          id: 'sc-3',
+          title: 'Institutional Scheduling',
+          detail: 'Examination calendars, fee cycles, and campus-wide announcements in one place.',
+          metric: 'Term-Wide Sync',
+        },
+      ],
+      diagram: {
+        title: 'Institutional Academic Architecture',
+        subtitle: 'Synchronized student records, faculty timetables, and term calendars.',
+        nodes: [
+          {
+            id: 'records',
+            label: 'Student Registry',
+            sublabel: 'Profiles & Guardians',
+            icon: 'graduation-cap',
+            x: 18,
+            y: 28,
+            accent: 'navy',
+          },
+          {
+            id: 'timetable',
+            label: 'Timetable Engine',
+            sublabel: 'Rooms & Faculty',
+            icon: 'calendar',
+            x: 50,
+            y: 28,
+            accent: 'teal',
+          },
+          {
+            id: 'attendance',
+            label: 'Daily Attendance',
+            sublabel: 'Roll-Call Telemetry',
+            icon: 'activity',
+            x: 82,
+            y: 28,
+            accent: 'gold',
+          },
+          {
+            id: 'reports',
+            label: 'Term Reporting',
+            sublabel: 'Institutional Exports',
+            icon: 'file-text',
+            x: 50,
+            y: 78,
+            accent: 'teal',
+          },
+        ],
+        edges: [
+          { id: 's1', from: 'records', to: 'timetable' },
+          { id: 's2', from: 'timetable', to: 'attendance' },
+          { id: 's3', from: 'attendance', to: 'reports' },
+        ],
+      },
+    },
+    {
+      id: 'business-reliability',
+      kind: 'build',
+      side: 'left',
+      icon: 'building-2',
+      eyebrow: 'Business Firms & Reliability',
+      title: 'Enterprise Operations Backed by Dependable Architecture',
+      description:
+        'Built for organizations that cannot afford downtime or fragile data. JahanSaaS pairs executive operational reporting with a hardened PostgreSQL, Prisma ORM, and CSRF-protected API foundation deployed on Vercel and Render.',
+      steps: [
+        {
+          id: 'bz-1',
+          title: 'Streamlined Operations & Reporting',
+          detail: 'Executive KPI summaries, multi-branch inventory/service tracking, and clean financial exports.',
+          metric: 'Executive Clarity',
+        },
+        {
+          id: 'bz-2',
+          title: 'PostgreSQL + Prisma ORM Integrity',
+          detail: 'Strongly typed relational schemas, pooled connections, and deterministic migrations.',
+          metric: 'ACID Compliant',
+        },
+        {
+          id: 'bz-3',
+          title: 'Hardened Web & API Infrastructure',
+          detail: 'CSRF protection, strict CORS & Helmet headers, and high-availability Vercel + Render hosting.',
+          metric: '99.98% Target SLA',
+        },
+      ],
+      finishedSite: {
+        domain: 'app.jahansaas.com • Production Stack',
+        title: 'JahanSaaS Enterprise Core',
+        subtitle: 'Dependable multi-sector cloud infrastructure running separately from this showcase.',
+        statusLabel: 'Operational',
+        highlights: [
+          { label: 'Database', value: 'PostgreSQL' },
+          { label: 'ORM Layer', value: 'Prisma v6' },
+          { label: 'Edge & API', value: 'Vercel + Render' },
+        ],
+        modules: [
+          { name: 'Transactional Business Reporting & Ledger', status: 'Verified', icon: 'bar-chart' },
+          { name: 'CSRF Protection & Strict Security Headers', status: 'Enforced', icon: 'shield-check' },
+          { name: 'Pooled Supabase PostgreSQL + Direct Migrations', status: 'Active', icon: 'database' },
+        ],
+      },
+    },
+  ],
 };
 
-const PRICING_TIERS = [
+const SECTORS = [
   {
-    tier: 'STARTER',
-    name: 'Starter',
-    desc: 'For single-branch clinics, pharmacies, or schools starting digital operations.',
-    monthly: 0,
-    annual: 0,
-    popular: false,
-    features: [
-      'Up to 3 team seats',
-      '1 industry vertical workspace',
-      '10,000 API calls / month',
-      '500 MB encrypted storage',
-      'Ticket & email support',
-    ],
+    icon: Pill,
+    title: 'Pharmacies & Dispensaries',
+    summary:
+      'Batch-level stock visibility, prescription verification, barcode POS billing, and proactive 30/60/90-day expiry and reorder alerts.',
+    points: ['Multi-branch inventory control', 'Controlled dispensing audit trail', 'Automated supplier reorder triggers'],
   },
   {
-    tier: 'PRO',
-    name: 'Growth Pro',
-    desc: 'Multi-branch automation, RBAC policies, scoped API keys & priority SLA.',
-    monthly: 49,
-    annual: 39,
-    popular: true,
-    features: [
-      'Up to 25 seats & granular RBAC',
-      'All 5 vertical modules included',
-      '250,000 API calls / month',
-      '10 GB encrypted storage',
-      'Automated expiry, fee & stock alerts',
-      '24/7 Priority SLA support',
-    ],
+    icon: GraduationCap,
+    title: 'Schools & Academies',
+    summary:
+      'Structured academic timetables, daily attendance tracking, student registries, and institutional term scheduling in one unified system.',
+    points: ['Conflict-free timetable builder', 'Centralized student & guardian records', 'Term & examination scheduling'],
   },
   {
-    tier: 'ENTERPRISE',
-    name: 'Enterprise Cloud',
-    desc: 'High-scale compliance, immutable audit telemetry & dedicated onboarding.',
-    monthly: 199,
-    annual: 159,
-    popular: false,
-    features: [
-      'Up to 250 seats & custom policies',
-      'Unlimited operational records',
-      '2.5M API calls / month',
-      '100 GB encrypted storage',
-      'Full security audit logs & flags',
-      'Dedicated Solutions Architect',
-    ],
+    icon: Building2,
+    title: 'Business Firms & Organizations',
+    summary:
+      'Executive operational visibility, service and inventory workflows, and dependable reporting tailored for growing commercial teams.',
+    points: ['Cross-department operational metrics', 'Clean ledger & invoice history', 'Dedicated onboarding & support'],
   },
 ];
 
-const FAQS = [
+const RELIABILITY_PILLARS = [
   {
-    q: 'How does JahanSaaS protect sensitive pharmacy, school, and patient data?',
-    a: 'All sessions use short-lived JWTs stored in HttpOnly cookies with rotating refresh tokens, double-submit CSRF protection, strict Helmet CSP headers, Zod input sanitization, bcryptjs (cost 12) password hashing, and role-based access control.',
+    icon: Database,
+    title: 'PostgreSQL + Prisma ORM',
+    detail: 'ACID-compliant relational storage with connection pooling and deterministic schema migrations.',
   },
   {
-    q: 'Can we start on the Free Starter tier and upgrade as we add branches?',
-    a: 'Yes. Every organization starts immediately with zero setup fees and can upgrade or switch between monthly and annual billing directly inside the User Workspace.',
+    icon: ShieldCheck,
+    title: 'CSRF & Header Hardening',
+    detail: 'Strict Helmet CSP, frameguard protection, rate limiting, and Zod schema validation at every boundary.',
   },
   {
-    q: 'Does the platform work smoothly on mobile devices and low-power hardware?',
-    a: 'Yes. The interface is responsive across desktop, tablet, and mobile with PWA support, while our Three.js 3D hero scene lazy-loads and automatically falls back when reduced-motion or low-GPU environments are detected.',
+    icon: Server,
+    title: 'Vercel + Render Architecture',
+    detail: 'Global edge delivery for the frontend paired with isolated, health-monitored API services.',
   },
   {
-    q: 'Is there a separate console for platform administrators?',
-    a: 'Yes. Admin and Super Admin users have access to a protected /admin console with executive MRR/ARR KPIs, user suspension & role controls, subscription oversight, feature flags, audit logs, and lead/ticket triage.',
+    icon: Lock,
+    title: 'Operational Trust First',
+    detail: 'Zero cluttered gates on our showcase—visitors explore freely while live tenants run on a dedicated portal.',
   },
 ];
 
-const Home: React.FC = () => {
-  const [activeDemo, setActiveDemo] = useState<Exclude<VerticalType, 'ENTERPRISE'>>('PHARMACY');
-  const [billing, setBilling] = useState<'MONTHLY' | 'ANNUAL'>('ANNUAL');
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+export const Home: React.FC = () => {
   const [lead, setLead] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
     vertical: 'PHARMACY' as VerticalType,
-    subject: 'Platform Demo Request',
+    subject: '',
     message: '',
   });
-  const [sendingLead, setSendingLead] = useState(false);
-
-  const demo = DEMO_MODULES[activeDemo];
+  const [submitting, setSubmitting] = useState(false);
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSendingLead(true);
+    setSubmitting(true);
     try {
       const res = await apiRequest<{ success: boolean; message: string }>('/api/contact', {
         method: 'POST',
         body: JSON.stringify(lead),
       });
-      toast.success(res.message);
+      toast.success(res.message || 'Inquiry sent to the JahanSaaS team!');
       setLead({
         name: '',
         email: '',
+        phone: '',
         company: '',
         vertical: 'PHARMACY',
-        subject: 'Platform Demo Request',
+        subject: '',
         message: '',
       });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Unable to submit inquiry');
+      toast.error(err instanceof Error ? err.message : 'Unable to send message right now.');
     } finally {
-      setSendingLead(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(79,70,229,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(6,182,212,0.14),transparent_50%)]" />
+    <div className="bg-[#F6F3EC] text-[#0A1628] dark:bg-[#0A1628] dark:text-[#F6F3EC]">
+      {/* Scroll-driven DimensionalWorkflowHero */}
+      <DimensionalWorkflowHero
+        content={JAHANSAAS_SCROLL_CONTENT}
+        motionConfig={{ scrub: 0.6, tiltMaxDeg: 5, enablePinning: true }}
+      />
+
+      {/* Sector Showcase Overview */}
+      <section className="py-20 border-t border-[#0A1628]/10 dark:border-[#F6F3EC]/10 bg-white/60 dark:bg-[#0E1C33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-6 space-y-6"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-[#4F46E5] dark:text-[#06B6D4]">
-                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping" />
-                <span>JahanSaaS Cloud v2.0 — Security-Hardened Multi-Tenant ERP</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
-                Run Every Vertical on{' '}
-                <span className="gradient-text">One Intelligent Cloud</span>
-              </h1>
-
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Built for pharmacies, schools, clinics, retail chains, and enterprises. Unify billing, inventory, compliance, and analytics inside one fast, RBAC-protected SaaS workspace.
-              </p>
-
-              <div className="flex flex-wrap gap-3.5 pt-1">
-                <Link
-                  to="/signup"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] shadow-glow hover:opacity-95 transition-opacity"
-                >
-                  Launch Free Workspace
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a
-                  href="#live-demo"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border border-slate-300 dark:border-slate-700 hover:border-[#4F46E5] transition-colors"
-                >
-                  Interactive Demo
-                </a>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
-                <div>
-                  <p className="text-2xl font-extrabold">99.98%</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Uptime SLA</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-extrabold text-[#10B981]">Zero-Trust</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">HttpOnly + CSRF</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-extrabold text-[#06B6D4]">5 Verticals</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">B2B &amp; B2C Ready</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="lg:col-span-6"
-            >
-              <Suspense
-                fallback={
-                  <div className="h-[380px] sm:h-[440px] rounded-3xl surface-card flex items-center justify-center">
-                    <div className="w-10 h-10 rounded-full border-2 border-[#4F46E5] border-t-transparent animate-spin" />
-                  </div>
-                }
-              >
-                <Hero3DScene />
-              </Suspense>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Live Module Demo */}
-      <section id="live-demo" className="py-20 bg-slate-100/70 dark:bg-[#0F172A]/60 border-y border-slate-200/70 dark:border-slate-800/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-[#06B6D4]">
-              <Sparkles className="w-3.5 h-3.5" /> Live Module Preview
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2">
-              Switch Industry Workspaces in Real Time
+          <div className="max-w-3xl">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1E6F78] dark:text-[#C8A45D]">
+              Core Sectors
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Built for Real-World Operations
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 mt-3">
-              Explore how JahanSaaS adapts KPIs, compliance alerts, and workflows to each industry.
+            <p className="mt-3 text-[#0A1628]/75 dark:text-[#F6F3EC]/75">
+              Each JahanSaaS module is crafted around the daily workflows of the industries we serve—eliminating manual bottlenecks without unnecessary complexity.
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-8">
-            {(Object.keys(DEMO_MODULES) as Exclude<VerticalType, 'ENTERPRISE'>[]).map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActiveDemo(key)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-                  activeDemo === key
-                    ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-glow'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-[#4F46E5]/50'
-                }`}
+          <div className="mt-12 grid md:grid-cols-3 gap-7">
+            {SECTORS.map((sector) => (
+              <div
+                key={sector.title}
+                className="rounded-2xl border border-[#0A1628]/12 dark:border-[#F6F3EC]/12 bg-[#F6F3EC]/75 dark:bg-[#0A1628]/80 p-7 flex flex-col justify-between shadow-sm hover:border-[#C8A45D] transition-colors"
               >
-                {DEMO_MODULES[key].label}
-              </button>
-            ))}
-          </div>
-
-          <div className="surface-card rounded-3xl p-6 sm:p-8 shadow-xl">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
-              <div>
-                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 text-[#4F46E5] dark:text-[#06B6D4]">
-                  {demo.badge}
-                </span>
-                <h3 className="text-xl font-bold mt-2">{demo.headline}</h3>
-              </div>
-              <Link
-                to="/signup"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shrink-0"
-              >
-                Deploy {demo.label} Tenant
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-4 my-6">
-              {demo.kpis.map((kpi) => (
-                <div
-                  key={kpi.label}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80"
-                >
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{kpi.label}</p>
-                  <p
-                    className={`text-2xl font-extrabold mt-1 ${
-                      kpi.status === 'alert'
-                        ? 'text-[#F59E0B]'
-                        : kpi.status === 'healthy'
-                        ? 'text-[#10B981]'
-                        : 'text-[#06B6D4]'
-                    }`}
-                  >
-                    {kpi.value}
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#0A1628] text-[#C8A45D] dark:bg-[#C8A45D]/15 dark:text-[#C8A45D] flex items-center justify-center mb-5">
+                    <sector.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold">{sector.title}</h3>
+                  <p className="mt-2.5 text-sm text-[#0A1628]/75 dark:text-[#F6F3EC]/75 leading-relaxed">
+                    {sector.summary}
                   </p>
                 </div>
-              ))}
-            </div>
-
-            <div className="space-y-3">
-              {demo.rows.map((row) => (
-                <div
-                  key={row.code}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 rounded-2xl bg-white/60 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/70"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                      {row.code}
-                    </span>
-                    <span className="font-semibold text-sm">{row.title}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{row.metric}</span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                        row.state === 'ALERT'
-                          ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                          : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                      }`}
-                    >
-                      {row.state}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Solution Verticals with 3D Tilt Cards */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold">
-              Purpose-Built for <span className="gradient-text">High-Trust Industries</span>
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 mt-3">
-              Modular tenant schemas and vertical workflows tailored for daily operational velocity.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Pill,
-                title: 'Pharmacies',
-                color: 'from-emerald-500 to-cyan-500',
-                desc: 'Batch expiry alerts, cold-chain inventory, digital prescriptions & POS.',
-              },
-              {
-                icon: GraduationCap,
-                title: 'Schools',
-                color: 'from-indigo-500 to-cyan-500',
-                desc: 'Student SIS, automated fee challans, attendance & parent portal.',
-              },
-              {
-                icon: HeartPulse,
-                title: 'Clinics',
-                color: 'from-cyan-500 to-indigo-500',
-                desc: 'OPD queue triage, electronic records, lab panels & billing.',
-              },
-              {
-                icon: Store,
-                title: 'Retail & Enterprises',
-                color: 'from-indigo-600 to-violet-500',
-                desc: 'Multi-store POS, HR payroll, vendor ledger & executive BI.',
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <TiltCard3D key={item.title}>
-                  <div className="h-full surface-card rounded-3xl p-6 flex flex-col justify-between hover:border-[#4F46E5]/50 transition-colors">
-                    <div>
-                      <div
-                        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white shadow-lg mb-5`}
-                      >
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                    <Link
-                      to="/services"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-[#06B6D4] mt-6 hover:gap-2.5 transition-all"
-                    >
-                      Explore module <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </TiltCard3D>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Section */}
-      <section id="pricing" className="py-20 bg-slate-100/70 dark:bg-[#0F172A]/60 border-y border-slate-200/70 dark:border-slate-800/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-3xl sm:text-4xl font-extrabold">
-              Transparent SaaS Pricing
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 mt-3">
-              Start free with zero setup fees. Switch billing cycles or upgrade anytime.
-            </p>
-
-            <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mt-6">
-              <button
-                type="button"
-                onClick={() => setBilling('MONTHLY')}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
-                  billing === 'MONTHLY'
-                    ? 'bg-[#4F46E5] text-white'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                onClick={() => setBilling('ANNUAL')}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 ${
-                  billing === 'ANNUAL'
-                    ? 'bg-[#4F46E5] text-white'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                Annual
-                <span className="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-500">
-                  Save 20%
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-7">
-            {PRICING_TIERS.map((plan) => {
-              const price = billing === 'ANNUAL' ? plan.annual : plan.monthly;
-              return (
-                <div
-                  key={plan.tier}
-                  className={`rounded-3xl p-8 flex flex-col justify-between transition-all ${
-                    plan.popular
-                      ? 'bg-gradient-to-b from-slate-900 to-[#0B1120] text-white border-2 border-[#4F46E5] shadow-glow'
-                      : 'surface-card'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xl font-bold">{plan.name}</h3>
-                      {plan.popular && (
-                        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#06B6D4]/20 text-[#06B6D4] border border-[#06B6D4]/30">
-                          Most Popular
-                        </span>
-                      )}
-                    </div>
-                    <p
-                      className={`text-sm mt-2 ${
-                        plan.popular ? 'text-slate-300' : 'text-slate-600 dark:text-slate-400'
-                      }`}
-                    >
-                      {plan.desc}
-                    </p>
-                    <div className="my-6 flex items-baseline gap-1.5">
-                      <span className="text-4xl font-extrabold">${price}</span>
-                      <span
-                        className={`text-sm ${
-                          plan.popular ? 'text-slate-400' : 'text-slate-500'
-                        }`}
-                      >
-                        / month
-                      </span>
-                    </div>
-
-                    <ul className="space-y-3 mb-8">
-                      {plan.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    to="/signup"
-                    className={`w-full py-3 rounded-xl text-center font-semibold text-sm transition-all ${
-                      plan.popular
-                        ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white hover:opacity-95'
-                        : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90'
-                    }`}
-                  >
-                    Get Started with {plan.name}
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Security & Trust Architecture */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="surface-card rounded-3xl p-8 lg:p-12 grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-[#10B981] text-xs font-semibold">
-                <ShieldCheck className="w-4 h-4" /> Security-First Engineering
+                <ul className="mt-6 pt-5 border-t border-[#0A1628]/10 dark:border-[#F6F3EC]/10 space-y-2.5">
+                  {sector.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2 text-xs font-medium text-[#0A1628]/85 dark:text-[#F6F3EC]/85">
+                      <CheckCircle2 className="w-4 h-4 text-[#1E6F78] dark:text-[#C8A45D] shrink-0" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="text-3xl font-extrabold">
-                Hardened Against Modern SaaS Threats
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Architecture & Operational Trust */}
+      <section className="py-20 border-t border-[#0A1628]/10 dark:border-[#F6F3EC]/10 bg-[#0A1628] text-[#F6F3EC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C8A45D]">
+                Engineering &amp; Trust
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Dependable Infrastructure Behind Every Deployment
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                Every request passes through strict CORS validation, Helmet CSP headers, tiered rate limiting, Zod schema sanitization, and role-verified middleware.
+              <p className="mt-3 text-[#F6F3EC]/75">
+                Your live organization runs on a dedicated, isolated product portal—backed by PostgreSQL, Prisma ORM, and production-hardened cloud APIs.
               </p>
             </div>
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-              {[
-                {
-                  icon: Lock,
-                  title: 'HttpOnly JWT Rotation',
-                  desc: 'Short-lived access tokens & rotating refresh sessions stored outside browser JS.',
-                },
-                {
-                  icon: ShieldCheck,
-                  title: 'Double-Submit CSRF',
-                  desc: 'Timing-safe X-CSRF-Token verification on all state-changing operations.',
-                },
-                {
-                  icon: Database,
-                  title: 'Prisma Tenant Isolation',
-                  desc: 'Strict userId ownership scoping + immutable security audit logging.',
-                },
-                {
-                  icon: Zap,
-                  title: 'Strict RBAC Enforcement',
-                  desc: 'Server-side USER, ADMIN, and SUPER_ADMIN guards with brute-force lockouts.',
-                },
-              ].map((sec) => {
-                const Icon = sec.icon;
-                return (
-                  <div
-                    key={sec.title}
-                    className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80"
-                  >
-                    <Icon className="w-5 h-5 text-[#06B6D4] mb-3" />
-                    <h4 className="font-bold text-sm">{sec.title}</h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                      {sec.desc}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+            <a
+              href={SITE_CONFIG.productPortalUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#C8A45D] text-[#0A1628] hover:opacity-90 transition-opacity self-start"
+            >
+              <Globe className="w-4 h-4" />
+              <span>Open Live Product Portal</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {RELIABILITY_PILLARS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-white/10 bg-[#102038]/80 p-6"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#1E6F78]/30 text-[#C8A45D] flex items-center justify-center mb-4">
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-xs sm:text-sm text-[#F6F3EC]/70 leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ + Lead Capture */}
-      <section className="py-20 bg-slate-100/70 dark:bg-[#0F172A]/60 border-t border-slate-200/70 dark:border-slate-800/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6 space-y-4">
-            <h2 className="text-3xl font-extrabold mb-6">Frequently Asked Questions</h2>
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="surface-card rounded-2xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-[#4F46E5]' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+      {/* Direct Team Contact & Inquiry Section */}
+      <section
+        id="contact-team"
+        className="py-20 border-t border-[#0A1628]/10 dark:border-[#F6F3EC]/10 bg-[#F6F3EC] dark:bg-[#0A1628]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="inline-flex items-center gap-3 bg-white rounded-xl px-3.5 py-2 border border-[#0A1628]/10 shadow-sm">
+                <img
+                  src="/logo.png.jpeg"
+                  alt="JahanSaaS Solutions"
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
 
-          <div className="lg:col-span-6">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1E6F78] dark:text-[#C8A45D]">
+                  Direct Consultation
+                </p>
+                <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
+                  Connect With the JahanSaaS Team
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-[#0A1628]/75 dark:text-[#F6F3EC]/75 leading-relaxed">
+                  Ready to deploy JahanSaaS for your pharmacy, school, or business firm? Send an inquiry directly or message our onboarding engineers.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+                <a
+                  href={SITE_CONFIG.teamMessageUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-[#1E6F78] text-[#F6F3EC] hover:opacity-95 transition-opacity"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Message Our Team Directly</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={SITE_CONFIG.productPortalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-[#0A1628]/20 dark:border-[#F6F3EC]/20 hover:border-[#C8A45D] transition-colors"
+                >
+                  <span>Open Live Product App</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#1E6F78] dark:text-[#C8A45D]" />
+                </a>
+              </div>
+            </div>
+
             <form
               onSubmit={handleLeadSubmit}
-              className="surface-card rounded-3xl p-8 space-y-4 shadow-xl"
+              className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 space-y-4"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#06B6D4] uppercase tracking-wider">
-                <Building2 className="w-4 h-4" /> Request Enterprise Onboarding
-              </div>
-              <h3 className="text-2xl font-bold">Talk with JahanSaaS Solutions</h3>
               <div className="grid sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  required
-                  placeholder="Full Name"
-                  value={lead.name}
-                  onChange={(e) => setLead({ ...lead, name: e.target.value })}
-                  className="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Work Email"
-                  value={lead.email}
-                  onChange={(e) => setLead({ ...lead, email: e.target.value })}
-                  className="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-                />
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">Full Name *</label>
+                  <input
+                    required
+                    value={lead.name}
+                    onChange={(e) => setLead({ ...lead, name: e.target.value })}
+                    placeholder="Dr. Kamran Tariq"
+                    className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">Work Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={lead.email}
+                    onChange={(e) => setLead({ ...lead, email: e.target.value })}
+                    placeholder="name@organization.com"
+                    className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                  />
+                </div>
               </div>
+
               <div className="grid sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder="Organization Name"
-                  value={lead.company}
-                  onChange={(e) => setLead({ ...lead, company: e.target.value })}
-                  className="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-                />
-                <select
-                  value={lead.vertical}
-                  onChange={(e) => setLead({ ...lead, vertical: e.target.value as VerticalType })}
-                  className="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-                >
-                  <option value="PHARMACY">Pharmacy / Medical Store</option>
-                  <option value="SCHOOL">School / Academy</option>
-                  <option value="CLINIC">Clinic / Healthcare</option>
-                  <option value="RETAIL">Retail / POS</option>
-                  <option value="ENTERPRISE">Enterprise ERP</option>
-                </select>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">Organization</label>
+                  <input
+                    value={lead.company}
+                    onChange={(e) => setLead({ ...lead, company: e.target.value })}
+                    placeholder="Crescent Care Pharmacy / Academy"
+                    className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5">Industry Sector</label>
+                  <select
+                    value={lead.vertical}
+                    onChange={(e) => setLead({ ...lead, vertical: e.target.value as VerticalType })}
+                    className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                  >
+                    <option value="PHARMACY">Pharmacy &amp; Healthcare</option>
+                    <option value="SCHOOL">School &amp; Academy</option>
+                    <option value="ENTERPRISE">Business Firm &amp; Enterprise</option>
+                    <option value="CLINIC">Clinic &amp; Diagnostics</option>
+                    <option value="RETAIL">Retail &amp; Wholesale</option>
+                  </select>
+                </div>
               </div>
-              <textarea
-                rows={3}
-                required
-                minLength={10}
-                placeholder="Tell us about your branches, seat count, or migration goals..."
-                value={lead.message}
-                onChange={(e) => setLead({ ...lead, message: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-              />
+
+              <div>
+                <label className="block text-xs font-semibold mb-1.5">Subject *</label>
+                <input
+                  required
+                  value={lead.subject}
+                  onChange={(e) => setLead({ ...lead, subject: e.target.value })}
+                  placeholder="Deployment consultation for our organization"
+                  className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1.5">Project Details *</label>
+                <textarea
+                  required
+                  rows={4}
+                  minLength={10}
+                  value={lead.message}
+                  onChange={(e) => setLead({ ...lead, message: e.target.value })}
+                  placeholder="Tell us about your branches, team size, and operational goals..."
+                  className="w-full rounded-xl border border-[#0A1628]/15 dark:border-[#F6F3EC]/15 bg-white dark:bg-[#0A1628] px-3.5 py-2.5 text-sm outline-none focus:border-[#1E6F78] dark:focus:border-[#C8A45D]"
+                />
+              </div>
+
               <button
                 type="submit"
-                disabled={sendingLead}
-                className="w-full py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-60"
+                disabled={submitting}
+                className="w-full py-3.5 rounded-xl bg-[#0A1628] text-[#F6F3EC] dark:bg-[#C8A45D] dark:text-[#0A1628] font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-60"
               >
-                {sendingLead ? 'Sending Inquiry...' : 'Send Inquiry'}
                 <Send className="w-4 h-4" />
+                {submitting ? 'Sending Inquiry...' : 'Send Message to Team'}
               </button>
             </form>
           </div>

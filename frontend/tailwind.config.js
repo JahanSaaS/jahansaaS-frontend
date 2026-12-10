@@ -6,15 +6,36 @@ export default {
     extend: {
       colors: {
         brand: {
-          void: '#0B1120',
-          slate: '#0F172A',
-          surface: '#F8FAFC',
-          indigo: '#4F46E5',
-          cyan: '#06B6D4',
+          navy: '#0A1628',
+          ivory: '#F6F3EC',
+          gold: '#C8A45D',
+          teal: '#1E6F78',
+          slate: '#132238',
           emerald: '#10B981',
-          amber: '#F59E0B',
-          rose: '#F43F5E',
         },
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
+        },
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        border: 'hsl(var(--border))',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -22,8 +43,8 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(79, 70, 229, 0.35)',
-        'glow-cyan': '0 0 40px -10px rgba(6, 182, 212, 0.35)',
+        editorial: '0 20px 50px -18px rgba(10, 22, 40, 0.22)',
+        'gold-glow': '0 0 36px -8px rgba(200, 164, 93, 0.35)',
       },
     },
   },
